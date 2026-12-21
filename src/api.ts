@@ -414,19 +414,12 @@ export class Api extends EventEmitter {
         log('Checking connection');
         this.emit(Event.connecting);
 
-        const [discordShortcutAppId] = await Promise.all([
+        await Promise.all([
             this.findDiscordShortcutAppId(),
             this.loadDetectableDiscordApps(),
             this.loadDeviceName(),
             this.loadDiscordApplicationId()
         ]);
-        if (!discordShortcutAppId) {
-            log('No Discord app found');
-            this._connected = false;
-            this.emit(Event.disconnect);
-
-            return false;
-        }
 
         this._connected = await this._isConnected();
 
